@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery — Karina</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='42' text-anchor='middle' fill='%23fff'%3EK%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="웨딩 사진작가 카리나의 흑백 웨딩 사진 갤러리. 예식과 서약, 첫 춤까지 두 사람의 하루를 담았습니다." />
+
+  <!-- Open Graph / 소셜 공유 — https://www.example.com 를 실제 도메인으로 교체하고 og-image.jpg(1200×630)를 업로드하세요 -->
+  <link rel="canonical" href="https://www.example.com/gallery.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Karina" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="Gallery — Karina" />
+  <meta property="og:description" content="웨딩 사진작가 카리나의 흑백 웨딩 사진 갤러리. 예식과 서약, 첫 춤까지 두 사람의 하루를 담았습니다." />
+  <meta property="og:url" content="https://www.example.com/gallery.html" />
+  <meta property="og:image" content="https://www.example.com/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="웨딩 사진작가 카리나 — Capturing Love Stories" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Gallery — Karina" />
+  <meta name="twitter:description" content="웨딩 사진작가 카리나의 흑백 웨딩 사진 갤러리. 예식과 서약, 첫 춤까지 두 사람의 하루를 담았습니다." />
+  <meta name="twitter:image" content="https://www.example.com/og-image.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Pinyon+Script&family=Viaoda+Libre&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ───────── 기본 설정: 흑백 전용 ───────── */
+    :root {
+      --black: #000000;
+      --white: #FFFFFF;
+      --font-display: "Viaoda Libre", serif;
+      --font-script: "Pinyon Script", cursive;
+      --font-body: "DM Sans", sans-serif;
+      --gutter: clamp(1.25rem, 5vw, 4rem);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--white); text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ───────── 내비게이션 (index.html과 동일) ───────── */
+    .nav {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.75rem var(--gutter);
+      background: none;
+    }
+
+    .nav__logo {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      letter-spacing: 0.08em;
+    }
+
+    .nav__links {
+      display: flex;
+      gap: clamp(1.5rem, 3vw, 2.75rem);
+      list-style: none;
+    }
+
+    .nav__links a {
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav__links a::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: 0;
+      width: 100%; height: 1px;
+      background: var(--white);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.35s ease;
+    }
+
+    .nav__links a:hover::after,
+    .nav__links a:focus-visible::after,
+    .nav__links a[aria-current="page"]::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .nav__toggle {
+      display: none;
+      background: none;
+      border: 0;
+      width: 32px; height: 24px;
+      position: relative;
+      cursor: pointer;
+      z-index: 20;
+    }
+
+    .nav__toggle span {
+      position: absolute;
+      left: 0;
+      width: 100%; height: 1px;
+      background: var(--white);
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    .nav__toggle span:nth-child(1) { top: 4px; }
+    .nav__toggle span:nth-child(2) { top: 12px; }
+    .nav__toggle span:nth-child(3) { top: 20px; }
+
+    .nav--open .nav__toggle span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .nav--open .nav__toggle span:nth-child(2) { opacity: 0; }
+    .nav--open .nav__toggle span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    /* ───────── 페이지 헤더 ───────── */
+    .page-head {
+      padding: clamp(8rem, 18vw, 12rem) var(--gutter) clamp(3rem, 7vw, 5rem);
+      text-align: center;
+    }
+
+    .page-head__label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .page-head__title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(2.75rem, 9vw, 5.5rem);
+      line-height: 1.05;
+      letter-spacing: 0.04em;
+    }
+
+    .page-head__script {
+      font-family: var(--font-script);
+      font-style: italic;
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      margin-top: 0.75rem;
+    }
+
+    .page-head p.intro {
+      max-width: 560px;
+      margin: 1.75rem auto 0;
+      font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+    }
+
+    /* ───────── 메이슨리 그리드 ───────── */
+    .masonry {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 var(--gutter) clamp(5rem, 10vw, 8rem);
+      columns: 3;
+      column-gap: clamp(0.75rem, 1.8vw, 1.5rem);
+    }
+
+    .masonry__item {
+      break-inside: avoid;
+      margin-bottom: clamp(0.75rem, 1.8vw, 1.5rem);
+      position: relative;
+      overflow: hidden;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: var(--black);
+      cursor: zoom-in;
+      outline: 1px solid var(--white);
+      outline-offset: -1px;
+      opacity: 0;
+      animation: fadeIn 1.4s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    }
+
+    .masonry__item:focus-visible {
+      outline: 2px solid var(--white);
+      outline-offset: 3px;
+    }
+
+    .masonry__item img {
+      width: 100%;
+      height: auto;
+      filter: grayscale(100%);
+      opacity: 0.85;
+      transition: transform 0.8s ease, opacity 0.5s ease;
+    }
+
+    .masonry__item:hover img,
+    .masonry__item:focus-visible img {
+      transform: scale(1.04);
+      opacity: 1;
+    }
+
+    .masonry__caption {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 1.1rem 1.25rem;
+      background: linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0));
+      font-family: var(--font-body);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      text-align: left;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .masonry__item:hover .masonry__caption,
+    .masonry__item:focus-visible .masonry__caption {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ───────── 라이트박스 ───────── */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.95);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    .lightbox.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox__figure {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: calc(100vw - 10rem);
+      max-height: calc(100vh - 6rem);
+      transform: scale(0.96);
+      transition: transform 0.45s ease;
+    }
+
+    .lightbox.is-open .lightbox__figure { transform: scale(1); }
+
+    .lightbox__img {
+      max-width: 100%;
+      max-height: calc(100vh - 10rem);
+      object-fit: contain;
+      filter: grayscale(100%);
+      transition: opacity 0.35s ease;
+    }
+
+    .lightbox__img.is-fading { opacity: 0; }
+
+    .lightbox__caption {
+      margin-top: 1.25rem;
+      display: flex;
+      gap: 1.5rem;
+      align-items: baseline;
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+    }
+
+    .lightbox__caption .script {
+      font-family: var(--font-script);
+      font-size: 1.4rem;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .lightbox__btn {
+      position: absolute;
+      background: none;
+      border: 1px solid transparent;
+      color: var(--white);
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: border-color 0.3s ease, opacity 0.3s ease;
+      opacity: 0.85;
+    }
+
+    .lightbox__btn:hover,
+    .lightbox__btn:focus-visible {
+      border-color: var(--white);
+      opacity: 1;
+      outline: none;
+    }
+
+    .lightbox__btn svg {
+      width: 28px;
+      height: 28px;
+      stroke: var(--white);
+      stroke-width: 1.25;
+      fill: none;
+    }
+
+    .lightbox__close { top: 1.25rem; right: 1.25rem; }
+    .lightbox__prev  { left: 1.25rem;  top: 50%; transform: translateY(-50%); }
+    .lightbox__next  { right: 1.25rem; top: 50%; transform: translateY(-50%); }
+
+    /* ───────── 푸터 (index.html과 동일) ───────── */
+    .footer {
+      border-top: 1px solid var(--white);
+      padding: 3.5rem var(--gutter);
+      text-align: center;
+    }
+
+    .footer__name { font-family: var(--font-display); font-size: 1.75rem; }
+
+    .footer__script {
+      font-family: var(--font-script);
+      font-size: 1.4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer__contact {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem 2rem;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer__copy { font-size: 0.75rem; letter-spacing: 0.15em; }
+
+    /* ───────── 애니메이션 ───────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ───────── 맨 위로 버튼 ───────── */
+    .to-top {
+      position: fixed;
+      right: max(1.5rem, env(safe-area-inset-right));
+      bottom: max(1.5rem, env(safe-area-inset-bottom));
+      z-index: 50;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid var(--white);
+      background: var(--white);
+      color: var(--black);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity 0.6s ease, visibility 0.6s ease, transform 0.6s ease,
+                  background 0.35s ease, color 0.35s ease;
+    }
+
+    .to-top.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+
+    .to-top svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      transition: transform 0.35s ease;
+    }
+
+    /* 호버: 흑백 반전 + 화살표가 살짝 위로 */
+    .to-top:hover,
+    .to-top:focus-visible {
+      background: var(--black);
+      color: var(--white);
+      outline: none;
+    }
+    .to-top:hover svg,
+    .to-top:focus-visible svg { transform: translateY(-2px); }
+
+    /* 모바일 메뉴가 열려 있을 때는 숨김 */
+    .nav--open ~ .to-top { opacity: 0; visibility: hidden; }
+
+    @media (max-width: 720px) {
+      .to-top {
+        right: max(1rem, env(safe-area-inset-right));
+        bottom: max(1rem, env(safe-area-inset-bottom));
+        width: 44px;
+        height: 44px;
+      }
+    }
+
+    /* ───────── 등장 애니메이션 (절제된 페이드) ───────── */
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes fade { from { opacity: 0; } }
+
+    /* 페이지 로드: 헤로/헤더 텍스트가 차례로 떠오름 */
+    .rise   { animation: rise 1.6s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+    .rise-1 { animation-delay: 0.15s; }
+    .rise-2 { animation-delay: 0.45s; }
+    .rise-3 { animation-delay: 0.75s; }
+    .rise-4 { animation-delay: 1.05s; }
+    .nav    { animation: fade 1.6s 0.9s ease both; }
+
+    /* 스크롤: 섹션 제목이 화면에 들어올 때 페이드 인 (JS 없으면 그대로 표시) */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 1.4s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+    .js .reveal.is-visible { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .masonry__item { opacity: 1; }
+    }
+
+    /* ───────── 반응형 ───────── */
+    @media (max-width: 1000px) {
+      .masonry { columns: 2; }
+    }
+
+    @media (max-width: 720px) {
+      .nav { padding: 1.25rem var(--gutter); }
+      .nav__toggle { display: block; }
+
+      .nav__links {
+        position: fixed;
+        inset: 0;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2.25rem;
+        background: var(--black);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.35s ease, visibility 0.35s ease;
+      }
+
+      .nav__links a {
+        font-family: var(--font-display);
+        font-size: 1.75rem;
+        letter-spacing: 0.1em;
+      }
+
+      .nav--open .nav__links { opacity: 1; visibility: visible; }
+
+      /* 터치 기기: 캡션 항상 표시 */
+      .masonry__caption { opacity: 1; transform: none; font-size: 0.65rem; padding: 0.85rem; }
+
+      .lightbox__figure { max-width: 100vw; }
+      .lightbox__img { max-height: calc(100vh - 12rem); }
+      .lightbox__close { top: 0.75rem; right: 0.75rem; }
+      .lightbox__prev,
+      .lightbox__next { top: auto; bottom: 1.25rem; transform: none; }
+      .lightbox__prev { left: calc(50% - 72px); }
+      .lightbox__next { right: calc(50% - 72px); }
+      .lightbox__caption { margin-top: 1rem; padding: 0 1rem; }
+    }
+
+    @media (max-width: 480px) {
+      .masonry { columns: 1; }
+      .masonry__item { cursor: pointer; }
+    }
+  </style>
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <!-- 내비게이션 -->
+  <nav class="nav" id="nav" aria-label="주 메뉴">
+    <a href="index.html" class="nav__logo">Karina</a>
+    <button class="nav__toggle" id="navToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav__links" id="navLinks">
+      <li><a href="index.html">홈</a></li>
+      <li><a href="gallery.html" aria-current="page">갤러리</a></li>
+      <li><a href="about.html">소개</a></li>
+      <li><a href="contact.html">연락처</a></li>
+    </ul>
+  </nav>
+
+  <!-- 페이지 헤더 -->
+  <header class="page-head">
+    <p class="page-head__label rise rise-1">Portfolio</p>
+    <h1 class="page-head__title rise rise-2">갤러리</h1>
+    <p class="page-head__script rise rise-3">Moments in Black &amp; White</p>
+    <p class="intro rise rise-4">
+      두 사람만의 하루를 흑백의 고요한 시선으로 담았습니다.
+      사진을 누르면 크게 볼 수 있습니다.
+    </p>
+  </header>
+
+  <!-- 메이슨리 그리드 (스크립트가 채움) -->
+  <main>
+    <section class="masonry" id="masonry" aria-label="웨딩 사진 갤러리"></section>
+  </main>
+
+  <!-- 라이트박스 -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기" aria-hidden="true">
+    <button class="lightbox__btn lightbox__close" id="lbClose" aria-label="닫기">
+      <svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" /></svg>
+    </button>
+    <button class="lightbox__btn lightbox__prev" id="lbPrev" aria-label="이전 사진">
+      <svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" /></svg>
+    </button>
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" id="lbImg" src="" alt="" />
+      <figcaption class="lightbox__caption">
+        <span class="script" id="lbTitle"></span>
+        <span id="lbCount"></span>
+      </figcaption>
+    </figure>
+    <button class="lightbox__btn lightbox__next" id="lbNext" aria-label="다음 사진">
+      <svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" /></svg>
+    </button>
+  </div>
+
+  <!-- 연락처 -->
+  <footer class="footer" id="contact">
+    <p class="page-head__label reveal">Contact</p>
+    <p class="footer__name reveal">Karina</p>
+    <p class="footer__script">Capturing Love Stories</p>
+    <div class="footer__contact">
+      <a href="mailto:hello@karina-photo.com">hello@karina-photo.com</a>
+      <a href="tel:+821000000000">+82 10 0000 0000</a>
+      <a href="#">Instagram</a>
+    </div>
+    <p class="footer__copy">&copy; 2026 KARINA PHOTOGRAPHY</p>
+  </footer>
+
+  <script>
+  {
+    /* 사진 목록 — picsum.photos 플레이스홀더. src를 실제 사진으로 교체하세요.
+       w/h는 비율만 결정합니다 (세로·가로 사진을 섞어 메이슨리 효과). */
+    const photos = [
+      { seed: 'karina-01', w: 600, h: 800, title: 'The Ceremony' },
+      { seed: 'karina-02', w: 600, h: 400, title: 'Getting Ready' },
+      { seed: 'karina-03', w: 600, h: 900, title: 'The Vows' },
+      { seed: 'karina-04', w: 600, h: 600, title: 'The Rings' },
+      { seed: 'karina-05', w: 600, h: 750, title: 'First Look' },
+      { seed: 'karina-06', w: 600, h: 450, title: 'The Bouquet' },
+      { seed: 'karina-07', w: 600, h: 850, title: 'Just Married' },
+      { seed: 'karina-08', w: 600, h: 400, title: 'The Venue' },
+      { seed: 'karina-09', w: 600, h: 800, title: 'First Dance' },
+      { seed: 'karina-10', w: 600, h: 650, title: 'Golden Hour' },
+      { seed: 'karina-11', w: 600, h: 900, title: 'The Toast' },
+      { seed: 'karina-12', w: 600, h: 500, title: 'Forever' }
+    ];
+
+    const thumb = p => `https://picsum.photos/seed/${p.seed}/${p.w}/${p.h}`;
+    const large = p => `https://picsum.photos/seed/${p.seed}/${p.w * 2}/${p.h * 2}`;
+
+    /* 그리드 렌더링 */
+    const grid = document.getElementById('masonry');
+    grid.innerHTML = photos.map((p, i) => `
+      <button class="masonry__item" data-index="${i}" style="animation-delay:${1200 + i * 90}ms" aria-label="${p.title} 크게 보기">
+        <img src="${thumb(p)}" width="${p.w}" height="${p.h}" alt="${p.title} — 웨딩 사진 자리 표시자" loading="lazy" />
+        <span class="masonry__caption">${p.title}</span>
+      </button>`).join('');
+
+    /* 라이트박스 */
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbTitle = document.getElementById('lbTitle');
+    const lbCount = document.getElementById('lbCount');
+    const btnClose = document.getElementById('lbClose');
+    let current = 0;
+    let lastFocus = null;
+
+    const show = (i, animate) => {
+      current = (i + photos.length) % photos.length;
+      const p = photos[current];
+      const apply = () => {
+        lbImg.src = large(p);
+        lbImg.alt = `${p.title} — 웨딩 사진 자리 표시자`;
+        lbTitle.textContent = p.title;
+        lbCount.textContent = `${String(current + 1).padStart(2, '0')} / ${String(photos.length).padStart(2, '0')}`;
+      };
+      if (!animate) { apply(); return; }
+      lbImg.classList.add('is-fading');
+      setTimeout(() => {
+        apply();
+        const done = () => lbImg.classList.remove('is-fading');
+        if (lbImg.complete) done(); else lbImg.onload = lbImg.onerror = done;
+      }, 300);
+    };
+
+    const open = i => {
+      lastFocus = document.activeElement;
+      show(i, false);
+      lb.classList.add('is-open');
+      lb.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      btnClose.focus();
+    };
+
+    const close = () => {
+      lb.classList.remove('is-open');
+      lb.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lastFocus) lastFocus.focus();
+    };
+
+    grid.addEventListener('click', e => {
+      const item = e.target.closest('.masonry__item');
+      if (item) open(Number(item.dataset.index));
+    });
+
+    btnClose.addEventListener('click', close);
+    document.getElementById('lbPrev').addEventListener('click', () => show(current - 1, true));
+    document.getElementById('lbNext').addEventListener('click', () => show(current + 1, true));
+
+    /* 배경 클릭 시 닫기 */
+    lb.addEventListener('click', e => { if (e.target === lb) close(); });
+
+    /* 키보드: ESC / ← / → */
+    document.addEventListener('keydown', e => {
+      if (!lb.classList.contains('is-open')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') show(current - 1, true);
+      if (e.key === 'ArrowRight') show(current + 1, true);
+    });
+
+    /* 모바일: 좌우 스와이프 */
+    let touchX = null;
+    lb.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', e => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1), true);
+      touchX = null;
+    });
+
+    /* 모바일 메뉴 */
+    const nav = document.getElementById('nav');
+    const toggle = document.getElementById('navToggle');
+    const setMenu = openState => {
+      nav.classList.toggle('nav--open', openState);
+      toggle.setAttribute('aria-expanded', openState);
+      toggle.setAttribute('aria-label', openState ? '메뉴 닫기' : '메뉴 열기');
+      document.body.style.overflow = openState ? 'hidden' : '';
+    };
+    toggle.addEventListener('click', () => setMenu(!nav.classList.contains('nav--open')));
+    document.querySelectorAll('.nav__links a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  }
+  </script>
+  <!-- 맨 위로 버튼 -->
+  <button class="to-top" id="toTop" type="button" aria-label="맨 위로">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+  </button>
+
+  <script>
+  {
+    /* 맨 위로 버튼: 400px 아래로 스크롤하면 표시 */
+    const toTop = document.getElementById('toTop');
+    let ticking = false;
+    const update = () => {
+      toTop.classList.toggle('is-visible', window.scrollY > 400);
+      ticking = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) { requestAnimationFrame(update); ticking = true; }
+    }, { passive: true });
+    update();
+    toTop.addEventListener('click', () => {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  }
+  </script>
+
+  <script>
+  {
+    /* 섹션 제목 스크롤 등장 */
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const revealIO = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('is-visible'); revealIO.unobserve(e.target); }
+        });
+      }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
+      revealEls.forEach(el => revealIO.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('is-visible'));
+    }
+  }
+  </script>
+</body>
+</html>

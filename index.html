@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karina</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='42' text-anchor='middle' fill='%23fff'%3EK%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="흑백으로 사랑의 순간을 기록하는 웨딩 사진작가 카리나(Karina)의 포트폴리오. Capturing Love Stories." />
+
+  <!-- Open Graph / 소셜 공유 — https://www.example.com 를 실제 도메인으로 교체하고 og-image.jpg(1200×630)를 업로드하세요 -->
+  <link rel="canonical" href="https://www.example.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Karina" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="Karina" />
+  <meta property="og:description" content="흑백으로 사랑의 순간을 기록하는 웨딩 사진작가 카리나(Karina)의 포트폴리오. Capturing Love Stories." />
+  <meta property="og:url" content="https://www.example.com/" />
+  <meta property="og:image" content="https://www.example.com/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="웨딩 사진작가 카리나 — Capturing Love Stories" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Karina" />
+  <meta name="twitter:description" content="흑백으로 사랑의 순간을 기록하는 웨딩 사진작가 카리나(Karina)의 포트폴리오. Capturing Love Stories." />
+  <meta name="twitter:image" content="https://www.example.com/og-image.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Pinyon+Script&family=Viaoda+Libre&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ───────── 기본 설정: 흑백 전용 ───────── */
+    :root {
+      --black: #000000;
+      --white: #FFFFFF;
+      --font-display: "Viaoda Libre", serif;
+      --font-script: "Pinyon Script", cursive;
+      --font-body: "DM Sans", sans-serif;
+      --gutter: clamp(1.25rem, 5vw, 4rem);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--white); text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ───────── 내비게이션 (배경 없음) ───────── */
+    .nav {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.75rem var(--gutter);
+      background: none;
+    }
+
+    .nav__logo {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      letter-spacing: 0.08em;
+    }
+
+    .nav__links {
+      display: flex;
+      gap: clamp(1.5rem, 3vw, 2.75rem);
+      list-style: none;
+    }
+
+    .nav__links a {
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav__links a::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: 0;
+      width: 100%; height: 1px;
+      background: var(--white);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.35s ease;
+    }
+
+    .nav__links a:hover::after,
+    .nav__links a:focus-visible::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .nav__toggle {
+      display: none;
+      background: none;
+      border: 0;
+      width: 32px; height: 24px;
+      position: relative;
+      cursor: pointer;
+      z-index: 20;
+    }
+
+    .nav__toggle span {
+      position: absolute;
+      left: 0;
+      width: 100%; height: 1px;
+      background: var(--white);
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    .nav__toggle span:nth-child(1) { top: 4px; }
+    .nav__toggle span:nth-child(2) { top: 12px; }
+    .nav__toggle span:nth-child(3) { top: 20px; }
+
+    .nav--open .nav__toggle span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .nav--open .nav__toggle span:nth-child(2) { opacity: 0; }
+    .nav--open .nav__toggle span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    /* ───────── 히어로 섹션 ───────── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* 배경 이미지 자리 표시자 — url()을 실제 사진으로 교체하세요 */
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      background:
+        url("https://picsum.photos/seed/karina-hero/1920/1080?grayscale") center / cover no-repeat,
+        var(--black);
+      filter: grayscale(100%);
+      transform: scale(1.05);
+      animation: slowZoom 18s ease-out forwards;
+    }
+
+    /* 어두운 오버레이 */
+    .hero__overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.45) 50%, rgba(0,0,0,0.9) 100%);
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 1;
+      padding: 0 var(--gutter);
+    }
+
+    .hero__name {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(3.5rem, 13vw, 9rem);
+      line-height: 1;
+      letter-spacing: 0.04em;
+    }
+
+    .hero__name small {
+      display: block;
+      margin-top: 0.75rem;
+      font-size: 0.28em;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      padding-left: 0.5em; /* letter-spacing 보정 */
+    }
+
+    .hero__tagline {
+      font-family: var(--font-script);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.75rem, 5vw, 3.25rem);
+      margin-top: 1.25rem;
+    }
+
+    .hero__scroll {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+      width: 1px;
+      height: 56px;
+      background: var(--white);
+      opacity: 0.7;
+      animation: scrollLine 2.4s ease-in-out infinite;
+      transform-origin: top;
+    }
+
+    /* ───────── 소개 ───────── */
+    .about {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: clamp(5rem, 12vw, 9rem) var(--gutter) clamp(3.5rem, 8vw, 5.5rem);
+      text-align: center;
+    }
+
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      margin-bottom: 1.75rem;
+    }
+
+    .about__title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(1.9rem, 4.5vw, 2.75rem);
+      line-height: 1.25;
+      margin-bottom: 1.75rem;
+    }
+
+    .about p {
+      font-size: clamp(1rem, 1.6vw, 1.1rem);
+    }
+
+    .divider {
+      width: 48px;
+      height: 1px;
+      background: var(--white);
+      margin: 2.5rem auto 0;
+    }
+
+    /* ───────── 갤러리 미리보기 ───────── */
+    .gallery {
+      padding: 0 var(--gutter) clamp(5rem, 10vw, 8rem);
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .gallery__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(0.75rem, 2vw, 1.5rem);
+    }
+
+    .gallery__item {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background: var(--black);
+      outline: 1px solid var(--white);
+      outline-offset: -1px;
+    }
+
+    .gallery__item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%);
+      transition: transform 0.8s ease, opacity 0.5s ease;
+      opacity: 0.85;
+    }
+
+    .gallery__item figcaption {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 1.25rem;
+      background: linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0));
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+    }
+
+    .gallery__item:hover img {
+      transform: scale(1.05);
+      opacity: 1;
+    }
+
+    .gallery__more {
+      display: inline-block;
+      margin-top: 3rem;
+      padding: 0.95rem 2.5rem;
+      border: 1px solid var(--white);
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .gallery__more:hover,
+    .gallery__more:focus-visible {
+      background: var(--white);
+      color: var(--black);
+    }
+
+    .center { text-align: center; }
+
+    /* ───────── 푸터 / 연락처 ───────── */
+    .footer {
+      border-top: 1px solid var(--white);
+      padding: 3.5rem var(--gutter);
+      text-align: center;
+    }
+
+    .footer__name {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+    }
+
+    .footer__script {
+      font-family: var(--font-script);
+      font-size: 1.4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer__contact {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem 2rem;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer__copy {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+    }
+
+    /* ───────── 애니메이션 ───────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slowZoom {
+      to { transform: scale(1); }
+    }
+    @keyframes scrollLine {
+      0%   { transform: translateX(-50%) scaleY(0); }
+      50%  { transform: translateX(-50%) scaleY(1); }
+      100% { transform: translateX(-50%) scaleY(0); transform-origin: bottom; }
+    }
+
+    /* ───────── 맨 위로 버튼 ───────── */
+    .to-top {
+      position: fixed;
+      right: max(1.5rem, env(safe-area-inset-right));
+      bottom: max(1.5rem, env(safe-area-inset-bottom));
+      z-index: 50;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid var(--white);
+      background: var(--white);
+      color: var(--black);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity 0.6s ease, visibility 0.6s ease, transform 0.6s ease,
+                  background 0.35s ease, color 0.35s ease;
+    }
+
+    .to-top.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+
+    .to-top svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      transition: transform 0.35s ease;
+    }
+
+    /* 호버: 흑백 반전 + 화살표가 살짝 위로 */
+    .to-top:hover,
+    .to-top:focus-visible {
+      background: var(--black);
+      color: var(--white);
+      outline: none;
+    }
+    .to-top:hover svg,
+    .to-top:focus-visible svg { transform: translateY(-2px); }
+
+    /* 모바일 메뉴가 열려 있을 때는 숨김 */
+    .nav--open ~ .to-top { opacity: 0; visibility: hidden; }
+
+    @media (max-width: 720px) {
+      .to-top {
+        right: max(1rem, env(safe-area-inset-right));
+        bottom: max(1rem, env(safe-area-inset-bottom));
+        width: 44px;
+        height: 44px;
+      }
+    }
+
+    /* ───────── 등장 애니메이션 (절제된 페이드) ───────── */
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes fade { from { opacity: 0; } }
+
+    /* 페이지 로드: 헤로/헤더 텍스트가 차례로 떠오름 */
+    .rise   { animation: rise 1.6s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+    .rise-1 { animation-delay: 0.15s; }
+    .rise-2 { animation-delay: 0.45s; }
+    .rise-3 { animation-delay: 0.75s; }
+    .rise-4 { animation-delay: 1.05s; }
+    .nav    { animation: fade 1.6s 0.9s ease both; }
+
+    /* 스크롤: 섹션 제목이 화면에 들어올 때 페이드 인 (JS 없으면 그대로 표시) */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 1.4s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+    .js .reveal.is-visible { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+
+    /* ───────── 반응형 ───────── */
+    @media (max-width: 900px) {
+      .gallery__grid { gap: 0.75rem; }
+      .gallery__item figcaption { padding: 0.85rem; font-size: 0.65rem; letter-spacing: 0.18em; }
+    }
+
+    @media (max-width: 720px) {
+      .nav { padding: 1.25rem var(--gutter); }
+
+      .nav__toggle { display: block; }
+
+      .nav__links {
+        position: fixed;
+        inset: 0;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2.25rem;
+        background: var(--black);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.35s ease, visibility 0.35s ease;
+      }
+
+      .nav__links a {
+        font-family: var(--font-display);
+        font-size: 1.75rem;
+        letter-spacing: 0.1em;
+      }
+
+      .nav--open .nav__links { opacity: 1; visibility: visible; }
+
+      /* 모바일: 썸네일을 가로 스크롤 한 줄로 유지 */
+      .gallery { padding-left: 0; padding-right: 0; }
+      .gallery__grid {
+        grid-template-columns: repeat(3, 72%);
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 0 var(--gutter) 0.5rem;
+        scrollbar-width: none;
+      }
+      .gallery__grid::-webkit-scrollbar { display: none; }
+      .gallery__item { scroll-snap-align: center; }
+      .gallery__item figcaption { font-size: 0.7rem; }
+    }
+
+    @media (max-width: 380px) {
+      .hero__name small { letter-spacing: 0.35em; }
+    }
+  </style>
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <!-- 내비게이션 -->
+  <nav class="nav" id="nav" aria-label="주 메뉴">
+    <a href="#home" class="nav__logo">Karina</a>
+    <button class="nav__toggle" id="navToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav__links" id="navLinks">
+      <li><a href="#home">홈</a></li>
+      <li><a href="gallery.html">갤러리</a></li>
+      <li><a href="about.html">소개</a></li>
+      <li><a href="contact.html">연락처</a></li>
+    </ul>
+  </nav>
+
+  <!-- 히어로 -->
+  <header class="hero" id="home">
+    <div class="hero__bg" role="img" aria-label="웨딩 사진 배경 이미지 자리 표시자"></div>
+    <div class="hero__overlay"></div>
+    <div class="hero__content">
+      <h1 class="hero__name rise rise-1">카리나<small>Karina</small></h1>
+      <p class="hero__tagline rise rise-2">Capturing Love Stories</p>
+    </div>
+    <span class="hero__scroll" aria-hidden="true"></span>
+  </header>
+
+  <main>
+    <!-- 소개 -->
+    <section class="about" id="about">
+      <p class="section-label reveal">About</p>
+      <h2 class="about__title reveal">가장 진실한 순간을<br />가장 아름다운 빛으로</h2>
+      <p>
+        안녕하세요, 웨딩 사진작가 카리나입니다. 저는 꾸며진 포즈보다 두 사람 사이에 흐르는
+        자연스러운 눈빛과 웃음, 그리고 조용한 떨림을 기록합니다. 흑백의 절제된 톤 속에서
+        감정은 더 선명해지고, 그날의 이야기는 시간이 지나도 변하지 않는 한 장의 기억이 됩니다.
+      </p>
+      <div class="divider" aria-hidden="true"></div>
+    </section>
+
+    <!-- 갤러리 미리보기 -->
+    <section class="gallery" id="gallery" aria-label="갤러리 미리보기">
+      <p class="section-label center reveal">Gallery</p>
+      <div class="gallery__grid">
+        <!-- 썸네일 이미지 자리 표시자 — src를 실제 사진으로 교체하세요 -->
+        <figure class="gallery__item">
+          <img src="https://picsum.photos/seed/karina-ceremony/600/800" alt="예식 장면 자리 표시자" loading="lazy" />
+          <figcaption>The Ceremony</figcaption>
+        </figure>
+        <figure class="gallery__item">
+          <img src="https://picsum.photos/seed/karina-vows/600/800" alt="서약 장면 자리 표시자" loading="lazy" />
+          <figcaption>The Vows</figcaption>
+        </figure>
+        <figure class="gallery__item">
+          <img src="https://picsum.photos/seed/karina-first-dance/600/800" alt="첫 춤 장면 자리 표시자" loading="lazy" />
+          <figcaption>First Dance</figcaption>
+        </figure>
+      </div>
+      <div class="center">
+        <a href="gallery.html" class="gallery__more">전체 갤러리 보기</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 연락처 -->
+  <footer class="footer" id="contact">
+    <p class="section-label reveal">Contact</p>
+    <p class="footer__name reveal">Karina</p>
+    <p class="footer__script">Capturing Love Stories</p>
+    <div class="footer__contact">
+      <a href="mailto:hello@karina-photo.com">hello@karina-photo.com</a>
+      <a href="tel:+821000000000">+82 10 0000 0000</a>
+      <a href="#">Instagram</a>
+    </div>
+    <p class="footer__copy">&copy; 2026 KARINA PHOTOGRAPHY</p>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    const toggle = document.getElementById('navToggle');
+
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('nav--open');
+      toggle.setAttribute('aria-expanded', open);
+      toggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+
+    document.querySelectorAll('.nav__links a').forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('nav--open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', '메뉴 열기');
+        document.body.style.overflow = '';
+      });
+    });
+  </script>
+  <!-- 맨 위로 버튼 -->
+  <button class="to-top" id="toTop" type="button" aria-label="맨 위로">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+  </button>
+
+  <script>
+  {
+    /* 맨 위로 버튼: 400px 아래로 스크롤하면 표시 */
+    const toTop = document.getElementById('toTop');
+    let ticking = false;
+    const update = () => {
+      toTop.classList.toggle('is-visible', window.scrollY > 400);
+      ticking = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) { requestAnimationFrame(update); ticking = true; }
+    }, { passive: true });
+    update();
+    toTop.addEventListener('click', () => {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  }
+  </script>
+
+  <script>
+  {
+    /* 섹션 제목 스크롤 등장 */
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const revealIO = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('is-visible'); revealIO.unobserve(e.target); }
+        });
+      }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
+      revealEls.forEach(el => revealIO.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('is-visible'));
+    }
+  }
+  </script>
+</body>
+</html>
